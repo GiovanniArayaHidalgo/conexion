@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agencia de Viajes - Usuarios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Lista de Usuarios</h1>
+    <table id="tablaUsuarios">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre de Usuario</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody id="usuariosBody"></tbody>
+    </table>
+
+    <script>
+        // Función para cargar los usuarios desde la API
+        async function cargarUsuarios() {
+            try {
+                const response = await fetch('/api/dbo.Usuarios');
+                const usuarios = await response.json();
+                const tbody = document.getElementById('dbo.Usuarios');
+                tbody.innerHTML = ''; // Limpiar la tabla
+                usuarios.forEach(usuario => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${usuario.UsuarioID}</td>
+                        <td>${usuario.NombreUsuario}</td>
+                        <td>${usuario.Nombre}</td>
+                        <td>${usuario.Apellido}</td>
+                        <td>${usuario.Email}</td>
+                        <td>${usuario.Rol}</td>
+                        <td>${usuario.Estado}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error al cargar usuarios:', error);
+            }
+        }
+
+        // Cargar usuarios al iniciar la página
+        window.onload = cargarUsuarios;
+    </script>
+</body>
+</html>
